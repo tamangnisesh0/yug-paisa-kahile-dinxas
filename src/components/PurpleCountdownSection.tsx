@@ -102,14 +102,8 @@ function CountdownUnit({
 
 export function PurpleCountdownSection() {
   const [time, setTime] = useState<TimeParts | null>(null);
-  const [timezone, setTimezone] = useState("");
 
   useEffect(() => {
-    try {
-      setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || "Local");
-    } catch {
-      setTimezone("Local Time");
-    }
     const tick = () => setTime(getTimeLeft());
     tick();
     const id = setInterval(tick, 1000);
@@ -211,16 +205,13 @@ export function PurpleCountdownSection() {
         </div>
 
         {/* Bottom Playful Message */}
-        <div className="relative z-10 mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/20 pt-6 sm:flex-row sm:items-center">
+        <div className="relative z-10 mt-10 border-t border-white/20 pt-6">
           <p className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
             No more excuses. Time to settle up.{" "}
             <span role="img" aria-label="flying money">
               💸
             </span>
           </p>
-          <span className="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-white/90">
-            LOCAL TIME • {timezone || "SYNCING"}
-          </span>
         </div>
       </motion.div>
     </section>
