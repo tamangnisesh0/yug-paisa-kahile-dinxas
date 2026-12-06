@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, GraduationCap } from "lucide-react";
 
 export function EditorialFooter() {
   return (
@@ -16,6 +16,10 @@ export function EditorialFooter() {
           <p className="mt-2 text-sm font-medium text-[#171717]/65">
             Designed with patience. Powered by pending payments.
           </p>
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#171717]/15 bg-[#C6FF62]/70 px-3.5 py-1.5 text-xs font-bold text-[#171717]">
+            <GraduationCap className="h-3.5 w-3.5 shrink-0 text-[#8057FF]" />
+            <span>Learned from NSM Academy (Nepal Science Meme)</span>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
