@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "YUG PAISA KAHILE DINXAS? 💸",
   description:
-    "Just a friendly reminder that December 20 isn't getting any further away. Three names. One deadline. Rs. 52,000.",
+    "Just a friendly reminder that December 20 isn't getting any further away. Four names. One deadline. Rs. 52,800.",
 };
 
 export const viewport: Viewport = {
