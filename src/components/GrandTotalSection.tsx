@@ -11,23 +11,30 @@ const BREAKDOWN_SLICES = [
   {
     name: "Nisesh Tamang",
     amount: "Rs. 27,000",
-    widthPct: 51.9,
+    widthPct: 51.1,
     swatch: "bg-[#EAE2FF] border-[#171717]/20",
-    bar: "bg-[#8057FF]",
+    bar: "bg-[#EAE2FF]",
   },
   {
     name: "Atit Lawati",
     amount: "Rs. 20,000",
-    widthPct: 38.5,
+    widthPct: 37.9,
     swatch: "bg-[#C6FF62] border-[#171717]/20",
     bar: "bg-[#C6FF62]",
   },
   {
     name: "Subodh Mainaili",
     amount: "Rs. 5,000",
-    widthPct: 9.6,
+    widthPct: 9.5,
     swatch: "bg-[#171717] border-[#171717]",
     bar: "bg-[#171717]",
+  },
+  {
+    name: "Nishesh Poudyal",
+    amount: "Rs. 800",
+    widthPct: 1.5,
+    swatch: "bg-[#8057FF] border-[#171717]/20",
+    bar: "bg-[#8057FF] min-w-[8px]",
   },
 ];
 
@@ -69,8 +76,8 @@ export function GrandTotalSection() {
                   aria-hidden="true"
                   className="absolute right-0 bottom-1 left-0 h-[0.26em] -rotate-1 rounded-xl bg-[#C6FF62] sm:bottom-2"
                 />
-                <h2 className="font-display relative z-10 text-[clamp(2.25rem,5.1vw,5.15rem)] leading-[0.94] font-extrabold tracking-[-0.04em] whitespace-nowrap text-[#171717] tabular-nums">
-                  Rs. 52,000
+                <h2 className="font-display relative z-10 text-[clamp(2.2rem,5vw,5rem)] leading-[0.94] font-extrabold tracking-[-0.04em] whitespace-nowrap text-[#171717] tabular-nums">
+                  Rs. 52,800
                 </h2>
               </div>
 
@@ -137,7 +144,7 @@ export function GrandTotalSection() {
                     TOTAL DUE
                   </span>
                   <span className="font-display text-xl font-extrabold text-[#171717] tabular-nums">
-                    Rs. 52,000
+                    Rs. 52,800
                   </span>
                 </div>
               </div>

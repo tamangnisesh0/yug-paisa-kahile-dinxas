@@ -14,7 +14,7 @@ interface EditorialPersonCard {
   shareLabel: string;
   status: string;
   progress: number;
-  variant: "lavender" | "lime" | "ink";
+  variant: "lavender" | "lime" | "ink" | "purple";
   staggerClass: string;
   vibeNote: string;
 }
@@ -24,11 +24,11 @@ const PEOPLE_CARDS: EditorialPersonCard[] = [
     index: "01",
     name: "NISESH TAMANG",
     amount: "Rs. 27,000",
-    shareLabel: "52% OF GRAND TOTAL",
+    shareLabel: "51% OF GRAND TOTAL",
     status: "UNPAID",
     progress: 0,
     variant: "lavender",
-    staggerClass: "lg:mt-0",
+    staggerClass: "md:mt-0",
     vibeNote: "Lead contributor to the waiting list",
   },
   {
@@ -39,19 +39,30 @@ const PEOPLE_CARDS: EditorialPersonCard[] = [
     status: "UNPAID",
     progress: 0,
     variant: "lime",
-    staggerClass: "lg:mt-12",
+    staggerClass: "md:mt-10",
     vibeNote: "Round number, easy to transfer",
   },
   {
     index: "03",
     name: "SUBODH MAINAILI",
     amount: "Rs. 5,000",
-    shareLabel: "10% OF GRAND TOTAL",
+    shareLabel: "9.5% OF GRAND TOTAL",
     status: "UNPAID",
     progress: 0,
     variant: "ink",
-    staggerClass: "lg:mt-4",
+    staggerClass: "md:mt-0",
     vibeNote: "One quick tap away from freedom",
+  },
+  {
+    index: "04",
+    name: "NISHESH POUDYAL",
+    amount: "Rs. 800",
+    shareLabel: "1.5% OF GRAND TOTAL",
+    status: "UNPAID",
+    progress: 0,
+    variant: "purple",
+    staggerClass: "md:mt-10",
+    vibeNote: "Smallest bill on the board — easiest win",
   },
 ];
 
@@ -71,7 +82,7 @@ export function EditorialPaymentCards() {
           className="lg:col-span-8"
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#171717]/15 bg-white px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.18em] text-[#8057FF] uppercase">
-            <span>01 — 03</span>
+            <span>01 — 04</span>
             <span className="text-[#171717]/30">/</span>
             <span className="text-[#171717]">PENDING ROLL CALL</span>
           </div>
@@ -90,9 +101,9 @@ export function EditorialPaymentCards() {
           className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end lg:text-right"
         >
           <p className="text-lg font-bold tracking-tight text-[#171717] sm:text-xl">
-            Three names. One deadline.{" "}
-            <span className="rounded-md bg-[#C6FF62] px-2 py-0.5">
-              Rs. 52,000.
+            Four names. One deadline.{" "}
+            <span className="rounded-md bg-[#C6FF62] px-2 py-0.5 whitespace-nowrap">
+              Rs. 52,800.
             </span>
           </p>
           <PlayfulCurvedArrow
@@ -102,10 +113,11 @@ export function EditorialPaymentCards() {
         </motion.div>
       </div>
 
-      {/* Asymmetrical Staggered 3-Card Editorial Grid */}
-      <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+      {/* Asymmetrical Staggered 2x2 Editorial Grid */}
+      <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 lg:gap-8">
         {PEOPLE_CARDS.map((card, idx) => {
-          const isInk = card.variant === "ink";
+          const isDarkSurface =
+            card.variant === "ink" || card.variant === "purple";
           const theme = {
             lavender: {
               bg: "bg-[#EAE2FF] text-[#171717] border-[#171717]/15 hover:border-[#171717]",
@@ -140,6 +152,17 @@ export function EditorialPaymentCards() {
               trackAccent: "bg-[#C6FF62]",
               sharePill: "bg-[#C6FF62]/15 text-[#C6FF62]",
             },
+            purple: {
+              bg: "bg-[#8057FF] text-white border-[#171717]",
+              indexPill: "bg-[#171717]/25 text-[#C6FF62] border-white/20",
+              statusBadge: "bg-[#C6FF62] text-[#171717]",
+              dot: "bg-[#FF5B5B]",
+              muted: "text-white/75",
+              divider: "border-white/20",
+              trackBg: "bg-white/20",
+              trackAccent: "bg-[#C6FF62]",
+              sharePill: "bg-[#171717]/25 text-[#C6FF62]",
+            },
           }[card.variant];
 
           return (
@@ -150,12 +173,10 @@ export function EditorialPaymentCards() {
               viewport={{ once: true, amount: 0.05 }}
               transition={{
                 duration: 0.55,
-                delay: idx * 0.1,
+                delay: idx * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`group relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-[30px] border-2 p-7 studio-card-shadow transition-all duration-300 hover:-translate-y-2 hover:shadow-[8px_10px_0px_#171717] sm:p-8 ${theme.bg} ${card.staggerClass} ${
-                idx === 2 ? "md:col-span-2 lg:col-span-1" : ""
-              }`}
+              className={`group relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[30px] border-2 p-7 studio-card-shadow transition-all duration-300 hover:-translate-y-2 hover:shadow-[8px_10px_0px_#171717] sm:p-8 ${theme.bg} ${card.staggerClass}`}
             >
               {/* Bespoke Abstract Card Artwork */}
               <CardAbstractArt variant={card.variant} />
@@ -187,11 +208,11 @@ export function EditorialPaymentCards() {
                   {card.shareLabel}
                 </span>
 
-                <h3 className="font-display mt-3.5 text-2xl font-extrabold tracking-tight uppercase sm:text-[26px]">
+                <h3 className="font-display mt-3.5 text-2xl font-extrabold tracking-tight uppercase sm:text-[28px]">
                   {card.name}
                 </h3>
 
-                <p className="font-display mt-2 text-[clamp(2.5rem,4.5vw,3.5rem)] leading-none font-extrabold tracking-[-0.04em] tabular-nums">
+                <p className="font-display mt-2 text-[clamp(2.5rem,4.5vw,3.6rem)] leading-none font-extrabold tracking-[-0.04em] tabular-nums">
                   {card.amount}
                 </p>
 
@@ -231,8 +252,8 @@ export function EditorialPaymentCards() {
                   </span>
                   <span
                     className={`flex h-7 w-7 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                      isInk
-                        ? "bg-white/10 text-[#C6FF62]"
+                      isDarkSurface
+                        ? "bg-white/15 text-[#C6FF62]"
                         : "bg-[#171717]/10 text-[#171717]"
                     }`}
                   >

@@ -165,7 +165,11 @@ export function EditorialStarburst({
   );
 }
 
-export function CardAbstractArt({ variant }: { variant: "lavender" | "lime" | "ink" }) {
+export function CardAbstractArt({
+  variant,
+}: {
+  variant: "lavender" | "lime" | "ink" | "purple";
+}) {
   if (variant === "lavender") {
     return (
       <svg
@@ -231,6 +235,39 @@ export function CardAbstractArt({ variant }: { variant: "lavender" | "lime" | "i
           strokeLinejoin="round"
         />
         <circle cx="144" cy="112" r="14" fill="#EAE2FF" stroke="#171717" strokeWidth="2" />
+      </svg>
+    );
+  }
+
+  if (variant === "purple") {
+    return (
+      <svg
+        viewBox="0 0 260 180"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="pointer-events-none absolute -top-6 -right-6 h-48 w-64 opacity-95 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-2"
+        aria-hidden="true"
+      >
+        <circle cx="204" cy="64" r="58" fill="#C6FF62" opacity="0.22" />
+        <rect
+          x="164"
+          y="30"
+          width="66"
+          height="66"
+          rx="18"
+          transform="rotate(16 164 30)"
+          stroke="#C6FF62"
+          strokeWidth="2.5"
+        />
+        <circle cx="192" cy="70" r="18" fill="#C6FF62" />
+        <path
+          d="M126 52C142 36 164 38 176 52"
+          stroke="#EAE2FF"
+          strokeWidth="2.4"
+          strokeDasharray="5 5"
+          strokeLinecap="round"
+        />
+        <circle cx="144" cy="96" r="9" fill="#EAE2FF" />
       </svg>
     );
   }

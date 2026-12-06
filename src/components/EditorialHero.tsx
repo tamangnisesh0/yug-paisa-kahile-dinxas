@@ -10,8 +10,8 @@ import {
 
 const MARQUEE_ITEMS = [
   "PAYMENT DEADLINE: DECEMBER 20, 2026",
-  "RS. 52,000 STILL WAITING",
-  "THREE NAMES • ZERO EXCUSES",
+  "RS. 52,800 STILL WAITING",
+  "FOUR NAMES • ZERO EXCUSES",
   "PAISA CHAI KAHILE AAUNE HO?",
   "SETTLE UP BEFORE DEC 20",
 ];
@@ -52,9 +52,9 @@ export function EditorialHero() {
           <div className="hidden items-center gap-3 font-mono text-xs font-semibold tracking-wider text-[#171717]/55 uppercase md:flex">
             <span>EDITION 2026</span>
             <span className="h-1 w-1 rounded-full bg-[#171717]/30" />
-            <span>3 PENDING</span>
+            <span>4 PENDING</span>
             <span className="h-1 w-1 rounded-full bg-[#171717]/30" />
-            <span className="text-[#8057FF]">RS. 52,000</span>
+            <span className="text-[#8057FF]">RS. 52,800</span>
           </div>
         </motion.div>
 
@@ -155,10 +155,10 @@ export function EditorialHero() {
                   Current Status
                 </p>
                 <p className="font-display text-xl font-extrabold text-[#171717] tabular-nums">
-                  Rs. 52,000 Unpaid
+                  Rs. 52,800 Unpaid
                 </p>
                 <p className="text-xs font-medium text-[#171717]/60">
-                  3 friends • 0% recovered
+                  4 friends • 0% recovered
                 </p>
               </div>
             </div>
